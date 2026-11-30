@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 class Homepage extends StatelessWidget {
   Homepage({super.key});
 
-  final controller = Get.put(HomepageController());
+  final homepageController = Get.put(HomepageController());
 
   @override
   Widget build(BuildContext context) {
@@ -29,10 +29,10 @@ class Homepage extends StatelessWidget {
         () => ListView.builder(
           padding: const EdgeInsets.all(16),
           scrollDirection: Axis.vertical,
-          itemCount: controller.listMakanan.length,
+          itemCount: homepageController.listMakanan.length,
 
           itemBuilder: (context, index) {
-            final makanan = controller.listMakanan[index];
+            final makanan = homepageController.listMakanan[index];
 
             return CustomMakananCard(
               nama: makanan.namaMakanan,

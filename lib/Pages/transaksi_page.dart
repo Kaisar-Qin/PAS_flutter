@@ -5,11 +5,12 @@ import 'package:get/get.dart';
 
 class TransaksiPage extends GetView<TransaksiPageController> {
   TransaksiPage({super.key});
-  final controller = Get.put(TransaksiPageController(Get.arguments));
+  
+  final transaksiPageController = Get.put(TransaksiPageController(Get.arguments));
 
   @override
   Widget build(BuildContext context) {
-    final produk = controller.makanan;
+    final produk = transaksiPageController.makanan;
 
     return Scaffold(
       appBar: AppBar(title: Text(produk.namaMakanan)),
@@ -29,16 +30,12 @@ class TransaksiPage extends GetView<TransaksiPageController> {
                 },
               ),
             ),
-
             const SizedBox(height: 20),
-
             Text(
               produk.namaMakanan,
               style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
-
             const SizedBox(height: 6),
-
             Text(
               "Rp ${produk.hargaMakanan}",
               style: TextStyle(
@@ -47,20 +44,14 @@ class TransaksiPage extends GetView<TransaksiPageController> {
                 color: Theme.of(context).colorScheme.primary,
               ),
             ),
-
             const SizedBox(height: 16),
-
             Text(produk.deskripsiMakanan),
-
             const SizedBox(height: 24),
-
             const Text(
               "Jumlah Makanan",
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
-
             const SizedBox(height: 10),
-
             Obx(
               () => Row(
                 children: [
@@ -79,73 +70,23 @@ class TransaksiPage extends GetView<TransaksiPageController> {
                 ],
               ),
             ),
-
             const SizedBox(height: 24),
-
-            const Text(
-              "Rincian Pembayaran",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-
-            const SizedBox(height: 12),
-
-            Obx(
-              () => Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text("Subtotal"),
-                      Text("Rp ${controller.subtotal}"),
-                    ],
-                  ),
-
-                  const SizedBox(height: 8),
-
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text("PPN (5%)"),
-                      Text("Rp ${controller.ppn}"),
-                    ],
-                  ),
-
-                  const Divider(height: 24),
-
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text(
-                        "Total Bayar",
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      Text(
-                        "Rp ${controller.totalbayar}",
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-
             const SizedBox(height: 24),
-
-            // Tombol Bayar berada di dalam halaman scroll
             CustomButton(
               text: "Bayar",
               icon: Icons.shopping_cart_outlined,
               onPressed: () {
-                Get.snackbar(
-                  "Transaksi",
-                  "Total pembayaran: Rp ${controller.totalbayar}",
+                Get.defaultDialog(
+                  title: "Rincian Pembayaran",
+                  middleText:
+                      "Subtotal: Rp ${controller.subtotal}\n"
+                      "PPN (5%): Rp ${controller.ppn}\n"
+                      "Total Bayar: Rp ${controller.totalbayar}",
+                  textConfirm: "OK",
+                  onConfirm: () => Get.back(),
                 );
               },
             ),
-
             const SizedBox(height: 20),
           ],
         ),

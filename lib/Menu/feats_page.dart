@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 class FeatsPage extends StatelessWidget {
   FeatsPage({super.key});
 
-  final controller = Get.put(FeatsController());
+  final featsPageController = Get.put(FeatsController());
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,7 @@ class FeatsPage extends StatelessWidget {
       body: Container(
         margin: const EdgeInsets.all(10),
         child: Obx(
-          () => controller.isLoading.value
+          () => featsPageController.isLoading.value
               ? const Center(
                   child: CircularProgressIndicator(),
                 )
@@ -37,11 +37,11 @@ class FeatsPage extends StatelessWidget {
                   padding: const EdgeInsets.all(6),
                   scrollDirection: Axis.vertical,
                   itemCount:
-                      controller.listModel.value?.teams.length ?? 0,
+                      featsPageController.listModel.value?.teams.length ?? 0,
 
                   itemBuilder: (context, index) {
                     final teams =
-                        controller.listModel.value?.teams[index];
+                        featsPageController.listModel.value?.teams[index];
 
                     return CustomTeamCard(
                       nama: teams?.strTeam ?? "-",

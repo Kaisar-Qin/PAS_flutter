@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 class LoginPage extends StatelessWidget {
   LoginPage({super.key});
 
-  final controller = Get.put(LoginController());
+  final loginPageController = Get.put(LoginController());
 
   @override
   Widget build(BuildContext context) {
@@ -47,12 +47,12 @@ class LoginPage extends StatelessWidget {
               child: Column(
                 children: [
                   CustomTextfield(
-                    txtcontroller: controller.txtUsername,
+                    txtcontroller: loginPageController.txtUsername,
                     myhint: "Input Nama",
                   ),
                   const SizedBox(height: 20),
                   CustomTextfield(
-                    txtcontroller: controller.txtPassword,
+                    txtcontroller: loginPageController.txtPassword,
                     myhint: "Input Password",
                     isPassword: true,
                   ),
@@ -67,13 +67,13 @@ class LoginPage extends StatelessWidget {
                 child: Column(
                   children: [
                     Obx(
-                      () => controller.isLoading.value?
+                      () => loginPageController.isLoading.value?
                       Center(child: CircularProgressIndicator(),)
                        :CustomButton(
                         icon: Icons.person_outline,
                         text: "Login",
                         onPressed: () {
-                          controller.login();
+                          loginPageController.login();
                         },
                       ),
                     ),
