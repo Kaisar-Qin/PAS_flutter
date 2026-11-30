@@ -44,6 +44,4 @@ class Team {
     "strBadge": strBadge,
     "strDescriptionEn": strDescriptionEn,
   };
-
-  String? operator [](String other) {}
 }
