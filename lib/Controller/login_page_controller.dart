@@ -30,7 +30,7 @@ class LoginController extends GetxController{
 
             if(loginModel.value?.status==true){
               Get.snackbar("berhasil", loginModel.value!.message.toString());
-              Get.to(MenuDrawerPage());
+              Get.offAll(()=> MenuDrawerPage());
             }else{
               Get.snackbar("gagal", loginModel.value!.message.toString());
             }

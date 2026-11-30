@@ -54,6 +54,7 @@ class LoginPage extends StatelessWidget {
                   CustomTextfield(
                     txtcontroller: controller.txtPassword,
                     myhint: "Input Password",
+                    isPassword: true,
                   ),
                   const SizedBox(height: 20),
                 ],

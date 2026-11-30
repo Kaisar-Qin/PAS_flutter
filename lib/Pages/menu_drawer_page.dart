@@ -29,7 +29,7 @@ class MenuDrawerPage extends StatelessWidget {
               ),
               ListTile(
                 leading: Icon(Icons.history_outlined),
-                title: Text("History"),
+                title: Text("Feats"),
                 onTap: () {
                   menuDrawerController.changePage(1);
                   Get.back();

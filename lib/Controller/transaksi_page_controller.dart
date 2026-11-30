@@ -1,15 +1,27 @@
+
 import 'package:flutter_kaisar_17/Models/home_model.dart';
 import 'package:get/get.dart';
 
-class TransaksiPageController extends GetxController{
+class TransaksiPageController extends GetxController {
   final MakananModel makanan;
+
   TransaksiPageController(this.makanan);
 
-  var hasil = 0.0.obs;
-  int jumlahMakanan = 1;
-  
+  var jumlahMakanan = 1.obs;
 
-  int get subtotal => makanan.hargaMakanan * jumlahMakanan;
-  int get PPN => subtotal * 5.0 ~/ 100;
-  int get totalbayar => subtotal + PPN;
+  int get subtotal => makanan.hargaMakanan * jumlahMakanan.value;
+
+  int get ppn => subtotal * 5 ~/ 100;
+
+  int get totalbayar => subtotal + ppn;
+
+  void tambahJumlah() {
+    jumlahMakanan.value++;
+  }
+
+  void kurangJumlah() {
+    if (jumlahMakanan.value > 1) {
+      jumlahMakanan.value--;
+    }
+  }
 }
