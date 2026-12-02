@@ -25,7 +25,6 @@ class FeatsPage extends StatelessWidget {
         foregroundColor: Colors.white,
         elevation: 0,
       ),
-
       body: Container(
         margin: const EdgeInsets.all(10),
         child: Obx(
@@ -38,11 +37,9 @@ class FeatsPage extends StatelessWidget {
                   scrollDirection: Axis.vertical,
                   itemCount:
                       featsPageController.listModel.value?.teams.length ?? 0,
-
                   itemBuilder: (context, index) {
                     final teams =
                         featsPageController.listModel.value?.teams[index];
-
                     return CustomTeamCard(
                       nama: teams?.strTeam ?? "-",
                       stadion: teams?.strStadium ?? "-",

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_kaisar_17/Models/login_model.dart';
-import 'package:flutter_kaisar_17/Pages/menu_drawer_page.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:flutter_kaisar_17/routes.dart';
 
 class LoginController extends GetxController{
     TextEditingController txtUsername = TextEditingController();
@@ -30,7 +30,7 @@ class LoginController extends GetxController{
 
             if(loginModel.value?.status==true){
               Get.snackbar("berhasil", loginModel.value!.message.toString());
-              Get.offAll(()=> MenuDrawerPage());
+              Get.offAllNamed(Routes.menu_drawer);
             }else{
               Get.snackbar("gagal", loginModel.value!.message.toString());
             }
