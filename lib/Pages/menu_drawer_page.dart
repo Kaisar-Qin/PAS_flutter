@@ -3,6 +3,8 @@ import 'package:flutter_kaisar_17/Controller/keranjang_page_controller.dart';
 import 'package:flutter_kaisar_17/Controller/menu_drawer_controller.dart';
 import 'package:flutter_kaisar_17/Pages/keranjang_page.dart';
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_kaisar_17/routes.dart';
 
 class MenuDrawerPage extends StatelessWidget {
   MenuDrawerPage({super.key});
@@ -23,8 +25,11 @@ class MenuDrawerPage extends StatelessWidget {
             ? null
             : AppBar(
                 title: Text(
-                  ["List Makanan", "Feat", "Profile"]
-                      [menuDrawerController.selectedIndex.value],
+                  [
+                    "List Makanan",
+                    "Feat",
+                    "Profile",
+                  ][menuDrawerController.selectedIndex.value],
                 ),
                 backgroundColor: const Color(0xFF263238),
                 foregroundColor: Colors.white,
@@ -70,6 +75,13 @@ class MenuDrawerPage extends StatelessWidget {
                 onTap: () {
                   menuDrawerController.changePage(2);
                   Get.back();
+                },
+              ),
+              ListTile(
+                    leading: const Icon(Icons.logout),
+                title: const Text("Logout"),
+                onTap: () {
+                  menuDrawerController.logout();
                 },
               ),
             ],

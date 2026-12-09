@@ -16,7 +16,7 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
 
       title: 'My Learning App',
-      initialRoute: Routes.login,
+      initialRoute: Routes.splash,
       getPages: Routes.pages,
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
